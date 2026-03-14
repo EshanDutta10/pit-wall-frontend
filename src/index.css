@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  /* Our custom Race Engineer dark mode colors */
+  --color-pitwall-black: #0a0a0a;
+  --color-pitwall-dark: #171717;
+  --color-pitwall-card: #262626;
+  --color-pitwall-neon: #e00400;
+
+  /* Monospaced font for telemetry */
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: var(--color-pitwall-black);
+  color: #f5f5f5;
+}
