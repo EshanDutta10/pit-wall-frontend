@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useStore } from "../store";
 import api from "../api";
-import { Activity } from "lucide-react";
+import { Activity, Mail } from "lucide-react";
+import Footer from "../components/Footer";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -54,15 +55,15 @@ export default function Login() {
   };
 
   return (
-    <div className="fixed inset-0 bg-paper text-ink flex items-center justify-center p-6 sm:p-12 transition-colors duration-300">
+    <div className="min-h-screen bg-paper text-ink flex flex-col items-center justify-center p-6 sm:p-12 transition-colors duration-300 overflow-y-auto">
       {/* Speed lines effect */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[18%] left-0 h-px w-40 bg-gradient-to-r from-transparent via-racing to-transparent animate-[speedLineSlow_5.5s_ease-out_infinite] [animation-delay:1.8s]"></div>
         <div className="absolute top-[42%] left-0 h-px w-56 bg-gradient-to-r from-transparent via-racing to-transparent animate-[speedLineSlow_5.5s_ease-out_infinite] [animation-delay:3.2s]"></div>
         <div className="absolute top-[68%] left-0 h-px w-32 bg-gradient-to-r from-transparent via-racing to-transparent animate-[speedLineSlow_5.5s_ease-out_infinite] [animation-delay:2.4s]"></div>
       </div>
       
-      <div className="w-full max-w-4xl grid md:grid-cols-2 gap-16 md:gap-8 relative z-10">
+      <div className="w-full max-w-4xl grid md:grid-cols-2 gap-16 md:gap-8 relative z-10 flex-1 flex items-center">
         
         {/* Left Side: Branding */}
         <div className="flex flex-col justify-center animate-[fadeUpSlow_1s_ease_both_0.2s]">
@@ -161,6 +162,9 @@ export default function Login() {
         </div>
 
       </div>
+
+      <Footer />
     </div>
   );
 }
+

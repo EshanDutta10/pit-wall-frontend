@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Sidebar from "./Sidebar";
+import Footer from "./Footer";
 import { Menu, Activity } from "lucide-react";
 
 export default function Layout({ children }) {
@@ -35,8 +36,14 @@ export default function Layout({ children }) {
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 overflow-y-auto w-full min-w-0 z-0">
-        {children}
+        <div className="min-h-full flex flex-col p-6 md:p-8 pt-20 md:pt-8">
+          <div className="flex-1 w-full max-w-[1440px] mx-auto">
+            {children}
+          </div>
+          <Footer className="mt-20" />
+        </div>
       </main>
     </div>
   );
 }
+
