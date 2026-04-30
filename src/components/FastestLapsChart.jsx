@@ -37,6 +37,17 @@ export default function FastestLapsChart({ year, eventName, sessionType }) {
   useEffect(() => {
     if (!eventName) return;
 
+    const CACHE_KEY = `f1_fastest_laps_${year}_${eventName}_${sessionType}`;
+    const cachedData = localStorage.getItem(CACHE_KEY);
+    
+    if (cachedData) {
+      try {
+        setChartData(JSON.parse(cachedData));
+      } catch (e) {
+        console.error("Cache parsing error", e);
+      }
+    }
+
     const fetchFastestLaps = async () => {
       setIsLoading(true);
       setError(null);
@@ -48,9 +59,10 @@ export default function FastestLapsChart({ year, eventName, sessionType }) {
 
         // FIX 1: Removed .reverse() so the fastest lap (smallest time) stays at the top!
         setChartData(response.data.data);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(response.data.data));
       } catch (err) {
         setError("TELEMETRY UNAVAILABLE: No valid lap times recorded yet.");
-        setChartData([]);
+        if (!cachedData) setChartData([]);
       } finally {
         setIsLoading(false);
       }
@@ -68,17 +80,24 @@ export default function FastestLapsChart({ year, eventName, sessionType }) {
   return (
     <div className="h-full flex flex-col bg-pitwall-dark rounded-xl border border-pitwall-card overflow-hidden">
       <div className="bg-[#1a1a1a] p-4 border-b border-pitwall-card flex justify-between items-center">
-        <h3 className="font-bold tracking-widest text-sm text-gray-300">
-          ABSOLUTE FASTEST LAPS
-        </h3>
+        <div className="flex items-center gap-2">
+          <h3 className="font-bold tracking-widest text-sm text-gray-300">
+            ABSOLUTE FASTEST LAPS
+          </h3>
+          {isLoading && (
+            <span className="text-[10px] font-mono text-pitwall-neon animate-pulse border border-pitwall-neon/30 px-1 rounded">
+              SYNCING
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex-1 p-4">
-        {isLoading ? (
+        {isLoading && chartData.length === 0 ? (
           <div className="h-full flex items-center justify-center font-mono text-gray-500 animate-pulse">
             CALCULATING_DELTAS...
           </div>
-        ) : error ? (
+        ) : error && chartData.length === 0 ? (
           <div className="h-full flex items-center justify-center font-mono text-red-500/70 text-sm">
             {error}
           </div>

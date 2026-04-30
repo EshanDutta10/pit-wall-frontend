@@ -5,31 +5,15 @@ import SettingsModal from "./components/SettingsModal";
 import Dashboard from "./pages/Dashboard";
 import Schedule from "./pages/Schedule";
 import Championship from "./pages/Championship";
+import Login from "./pages/Login";
+import Paddock from "./pages/Paddock";
 import { useStore } from "./store";
 import api from "./api";
 
 export default function App() {
-  const { theme, setUserData } = useStore();
+  const { theme, isAuthenticated } = useStore();
 
-  // 1. Fetch User Profile on Load (Happens once for the whole app!)
-  useEffect(() => {
-    const loadUserProfile = async () => {
-      try {
-        const response = await api.post("/users", {
-          email: "eshandutta06@gmail.com",
-          name: "Eshan",
-        });
-        const user = response.data;
-        const favs = [];
-        if (user.fav_driver_1) favs.push(user.fav_driver_1);
-        if (user.fav_driver_2) favs.push(user.fav_driver_2);
-        setUserData(favs, user.theme);
-      } catch (error) {
-        console.error("Failed to load user profile:", error);
-      }
-    };
-    loadUserProfile();
-  }, [setUserData]);
+
 
   // 2. Global Theme Injection
   useEffect(() => {
@@ -47,20 +31,23 @@ export default function App() {
       "CADILLAC-V": "#FFFFFF",
     };
     document.documentElement.style.setProperty(
-      "--color-pitwall-neon",
+      "--team-accent",
       themeColors[theme] || "#E8002D",
     );
   }, [theme]);
+
+  if (!isAuthenticated) {
+    return <Login />;
+  }
 
   return (
     <Layout>
       {/* THE TRAFFIC COP: This swaps out the pages instantly without reloading */}
       <Routes>
-        <Route path="/" element={<Championship />} />{" "}
-        {/* <-- Now the Homepage! */}
-        <Route path="/telemetry" element={<Dashboard />} />{" "}
-        {/* <-- Moved to /telemetry */}
+        <Route path="/" element={<Championship />} /> 
+        <Route path="/telemetry" element={<Dashboard />} /> 
         <Route path="/schedule" element={<Schedule />} />
+        <Route path="/paddock" element={<Paddock />} />
       </Routes>
 
       {/* The modal sits on top of everything, no matter what page you are on */}

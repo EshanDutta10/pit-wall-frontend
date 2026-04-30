@@ -7,16 +7,16 @@ export default function Layout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-black text-white overflow-hidden relative">
+    <div className="flex h-screen bg-paper text-ink overflow-hidden relative font-sans">
       {/* MOBILE HEADER (Only visible on small screens) */}
-      <div className="md:hidden absolute top-0 left-0 right-0 h-16 bg-[#141414] border-b border-pitwall-card flex items-center justify-between px-4 z-40 shadow-lg">
-        <div className="flex items-center gap-2 text-pitwall-neon font-mono font-bold tracking-wider">
-          <Activity size={20} />
+      <div className="md:hidden absolute top-0 left-0 right-0 h-16 bg-carbon border-b-2 border-racing flex items-center justify-between px-4 z-40 shadow-lg transition-colors">
+        <div className="flex items-center gap-2 text-paper font-mono font-bold tracking-wider">
+          <Activity size={20} className="text-racing" />
           PIT WALL
         </div>
         <button
           onClick={() => setIsSidebarOpen(true)}
-          className="text-gray-400 hover:text-white p-2 bg-pitwall-dark rounded border border-pitwall-card"
+          className="text-ink-3 hover:text-paper p-2 bg-carbon-2 rounded border border-ink transition-colors"
         >
           <Menu size={24} />
         </button>
@@ -28,14 +28,13 @@ export default function Layout({ children }) {
       {/* MOBILE OVERLAY (Darkens the background when menu is open) */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 md:hidden"
+          className="fixed inset-0 bg-ink/50 backdrop-blur-sm z-40 md:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* MAIN CONTENT AREA */}
-      {/* Note: We add pt-20 on mobile so the content isn't hidden behind the new mobile header */}
-      <main className="flex-1 overflow-y-auto p-4 pt-20 md:p-8 md:pt-8 w-full min-w-0 z-0">
+      <main className="flex-1 overflow-y-auto w-full min-w-0 z-0">
         {children}
       </main>
     </div>

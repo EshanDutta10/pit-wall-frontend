@@ -33,6 +33,17 @@ export default function TimingTower({ year, eventName, sessionType }) {
   useEffect(() => {
     if (!eventName) return;
 
+    const CACHE_KEY = `f1_standings_${year}_${eventName}_${sessionType}`;
+    const cachedData = localStorage.getItem(CACHE_KEY);
+    
+    if (cachedData) {
+      try {
+        setStandings(JSON.parse(cachedData));
+      } catch (e) {
+        console.error("Cache parsing error", e);
+      }
+    }
+
     const fetchStandings = async () => {
       setIsLoading(true);
       setError(null);
@@ -42,9 +53,10 @@ export default function TimingTower({ year, eventName, sessionType }) {
           `/classification/${year}/${eventName}/${sessionType}`,
         );
         setStandings(response.data.data);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(response.data.data));
       } catch (err) {
         setError("DATA UNAVAILABLE: Session pending or canceled.");
-        setStandings([]);
+        if (!cachedData) setStandings([]);
       } finally {
         setIsLoading(false);
       }
@@ -90,6 +102,11 @@ export default function TimingTower({ year, eventName, sessionType }) {
           <h3 className="font-bold tracking-widest text-sm text-gray-300">
             TIMING TOWER
           </h3>
+          {isLoading && (
+            <span className="text-[10px] font-mono text-pitwall-neon animate-pulse border border-pitwall-neon/30 px-1 rounded">
+              SYNCING
+            </span>
+          )}
           <Info
             size={14}
             className="text-gray-500 cursor-help hover:text-pitwall-neon transition-colors"
@@ -105,11 +122,11 @@ export default function TimingTower({ year, eventName, sessionType }) {
       </div>
 
       <div className="flex-1 overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-pitwall-card">
-        {isLoading ? (
+        {isLoading && standings.length === 0 ? (
           <div className="h-full flex items-center justify-center font-mono text-gray-500 animate-pulse">
             LOADING_TELEMETRY...
           </div>
-        ) : error ? (
+        ) : error && standings.length === 0 ? (
           <div className="h-full flex items-center justify-center font-mono text-red-500/70 text-sm text-center px-4">
             {error}
           </div>

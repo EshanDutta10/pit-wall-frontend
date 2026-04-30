@@ -1,17 +1,93 @@
 @import "tailwindcss";
 
 @theme {
-  /* Our custom Race Engineer dark mode colors */
-  --color-pitwall-black: #0a0a0a;
-  --color-pitwall-dark: #171717;
-  --color-pitwall-card: #262626;
-  --color-pitwall-neon: #e00400;
+  --color-carbon: var(--carbon);
+  --color-carbon-2: var(--carbon-2);
+  --color-carbon-3: var(--carbon-3);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
 
-  /* Monospaced font for telemetry */
-  --font-mono: "JetBrains Mono", monospace;
+  --color-racing: var(--racing);
+  --color-racing-hot: var(--racing-hot);
+  --color-gold: var(--gold);
+  --color-team-accent: var(--team-accent);
+
+  --color-rule-light: var(--rule-light);
+
+  /* Font mapping */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  :root {
+    /* DEFAULT (Light Mode) */
+    --carbon:     #f2ece0;
+    --carbon-2:   #e8e1d2;
+    --carbon-3:   #d8d0bf;
+    --paper:      #ffffff;
+    --paper-2:    #f9f9f9;
+    --paper-3:    #f0f0f0;
+    --ink:        #0a0a0a;
+    --ink-2:      #4a4438;
+    --ink-3:      #8a8172;
+
+    --racing:     #e10600;
+    --racing-hot: #ff2010;
+    --gold:       #d4a017;
+    --rule-light: #d4cec4;
+  }
+
+  html.dark {
+    /* DARK MODE */
+    --carbon:     #0a0a0a;
+    --carbon-2:   #131313;
+    --carbon-3:   #1d1d1d;
+    --paper:      #1a1a1a;
+    --paper-2:    #222222;
+    --paper-3:    #2a2a2a;
+    --ink:        #f2ece0;
+    --ink-2:      #d8d0bf;
+    --ink-3:      #a8a092;
+
+    --racing:     #e10600;
+    --racing-hot: #ff2010;
+    --gold:       #d4a017;
+    --rule-light: #333333;
+  }
 }
 
 body {
-  background-color: var(--color-pitwall-black);
-  color: #f5f5f5;
+  background-color: var(--carbon);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+@keyframes barGrowSlow {
+  0%   { transform:scaleX(0); transform-origin:left; }
+  100% { transform:scaleX(1); }
+}
+@keyframes rowSlide {
+  from { opacity:0; transform:translateX(-24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes flagWave {
+  0%,100% { transform:rotate(0); }
+  50%     { transform:rotate(5deg); }
+}
+@keyframes speedLineSlow {
+  0%   { transform:translateX(-200px); opacity:0; }
+  20%  { opacity:0.5; }
+  100% { transform:translateX(calc(100vw + 200px)); opacity:0; }
+}
+@keyframes numCountUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
 }
