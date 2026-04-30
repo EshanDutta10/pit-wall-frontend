@@ -1,13 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import api from "../api";
-import { Clock, MapPin, Flag, Zap, Trophy } from "lucide-react";
+import { Clock, MapPin, Flag, Zap, Trophy, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function Schedule() {
   const [schedule, setSchedule] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const scrollRef = useRef(null);
 
   const now = new Date();
+
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const scrollAmount = 480; // Scroll by roughly 3 cards
+      scrollRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
 
   useEffect(() => {
     const fetchSchedule = async () => {
@@ -85,8 +97,8 @@ export default function Schedule() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden border-[2px] border-ink bg-paper-2 shrink-0 shadow-xl">
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-black/5 z-10">
+      <div className="relative overflow-hidden border-[2px] border-ink bg-paper-2 shrink-0 shadow-xl group/calendar">
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-black/5 z-20">
           {!isLoading && (
              <div 
                className="h-full bg-racing origin-left scale-x-0 animate-[barGrowSlow_1.6s_cubic-bezier(.3,.9,.3,1)_both_0.5s]" 
@@ -94,11 +106,28 @@ export default function Schedule() {
              ></div>
           )}
         </div>
+
+        {/* Scroll Navigation Arrows */}
+        <button 
+          onClick={() => scroll('left')}
+          className="absolute left-0 top-0 bottom-0 w-10 z-30 bg-gradient-to-r from-paper-2 to-transparent flex items-center justify-center text-ink-3 hover:text-racing transition-all opacity-0 group-hover/calendar:opacity-100"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button 
+          onClick={() => scroll('right')}
+          className="absolute right-0 top-0 bottom-0 w-10 z-30 bg-gradient-to-l from-paper-2 to-transparent flex items-center justify-center text-ink-3 hover:text-racing transition-all opacity-0 group-hover/calendar:opacity-100"
+        >
+          <ChevronRight size={24} />
+        </button>
         
-        <div className="grid grid-flow-col auto-cols-[minmax(132px,1fr)] overflow-x-auto scrollbar-thin scrollbar-thumb-ink scrollbar-track-transparent h-[160px] relative z-0">
+        <div 
+          ref={scrollRef}
+          className="grid grid-flow-col auto-cols-[minmax(160px,1fr)] overflow-x-auto no-scrollbar overflow-y-hidden h-[190px] relative z-0 snap-x"
+        >
           {isLoading ? (
              <div className="col-span-full h-full flex items-center justify-center font-mono text-ink-3 text-xs tracking-widest animate-pulse">
-               DOWNLOADING_FIA_CALENDAR...
+                DOWNLOADING_FIA_CALENDAR...
              </div>
           ) : (
             schedule.map((race) => {
@@ -118,7 +147,7 @@ export default function Schedule() {
                   key={race.RoundNumber}
                   onClick={() => setSelectedEvent(race)}
                   className={`
-                    p-5 border-r border-rule-light relative transition-all duration-250 flex flex-col cursor-pointer
+                    p-5 border-r border-rule-light relative transition-all duration-250 flex flex-col cursor-pointer snap-start
                     ${isSelected ? 'bg-ink text-paper' : isCompleted ? 'bg-paper-2 hover:bg-paper-3 text-ink' : isNext ? 'bg-carbon text-ink border-b-4 border-b-racing' : 'bg-paper hover:bg-paper-3 text-ink'}
                   `}
                 >
@@ -231,7 +260,6 @@ export default function Schedule() {
           </div>
         )}
       </div>
-
     </div>
   );
 }
